@@ -162,10 +162,30 @@ nav .btn{min-height:44px;padding:0 18px;border:0;white-space:nowrap}
 .btn.wide{display:flex;width:100%;margin-top:24px}
 .wait hr{border:0;border-top:2px solid rgba(255,249,236,.35);margin:44px 0}
 .wait h3{font-size:clamp(1.8rem,3vw,2.4rem)}
-.wait form{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.wait input[type=email]{flex:1 1 260px;min-height:56px;border:2px solid var(--ink);border-radius:999px;padding:0 22px;font:500 1rem var(--sans);background:var(--cream)}
-.wait form .btn{background:var(--sun);color:var(--ink);min-height:56px}
+#mc{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+#mc input[type=email]{flex:1 1 260px;min-height:56px;border:2px solid var(--ink);border-radius:999px;padding:0 22px;font:500 1rem var(--sans);background:var(--cream)}
+#mc .btn{background:var(--sun);color:var(--ink);min-height:56px}
 .hp{position:absolute;left:-5000px}
+.wl{display:flex;flex-direction:column;gap:16px;margin-top:26px}
+.wl .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:640px){.wl .two{grid-template-columns:1fr}}
+.wl label{display:flex;flex-direction:column;gap:8px;font:700 .95rem/1.2 var(--sans)}
+.wl .opt{font-weight:500;opacity:.75}
+.wl select{width:100%;min-width:0;min-height:54px;border:2px solid var(--ink);border-radius:14px;padding:0 14px;font:500 1rem var(--sans);background:var(--cream);color:var(--ink)}
+.wl select:focus{outline:3px solid var(--sun);outline-offset:2px}
+.dates{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.dates legend{font:700 .95rem/1.2 var(--sans);margin-bottom:10px;padding:0}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:inline-block;border:2px solid var(--cream);border-radius:999px;padding:12px 18px;font:500 1rem/1.2 var(--sans)}
+.chip input:checked+span{background:var(--sun);color:var(--ink);border-color:var(--ink)}
+.chip input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.msg.ok a{display:inline-block;margin-top:10px;background:var(--ink);color:var(--sun);text-decoration:none;font-weight:700;padding:12px 18px;border-radius:999px}
+.wl input{min-height:54px;border:2px solid var(--ink);border-radius:14px;padding:0 18px;font:500 1rem var(--sans);background:var(--cream);color:var(--ink)}
+.wl input:focus,#mc input:focus{outline:3px solid var(--sun);outline-offset:2px}
+.wl .btn.wide{margin-top:6px}
+.msg.ok{background:var(--sun);color:var(--ink);border-radius:14px;padding:14px 18px}
+button[disabled]{opacity:.6;cursor:wait}
 .msg{display:none;margin:12px 0 0;font-weight:700}
 
 /* host */
@@ -220,7 +240,7 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:2px solid rgba(26,35,64
   <nav aria-label="Main">
     <a class="brand" href="#top">#StampMyPassport</a>
     <div class="links"><a href="#program">The program</a><a href="#tickets">Tickets</a><a href="#waitlist">Waitlist</a><a href="#brands">For brands</a></div>
-    <a class="btn" href="https://docs.google.com/forms/d/1SZ-BMmfbZgXv0bW4YyoSof-3MCiqnRxl9_GMEFR6fSk/viewform" target="_blank" rel="noopener">Save your spot</a>
+    <a class="btn" href="#join">Save your spot</a>
   </nav>
 </header>
 
@@ -239,13 +259,13 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:2px solid rgba(26,35,64
     <div class="cd" role="timer" aria-live="off" aria-label="Time until applications close on February 1, 2027">
       <p class="cd-k" id="cd-k">Applications close in</p>
       <div class="cd-t" aria-hidden="true"><span><b id="cd-d">--</b><i>days</i></span><em>:</em><span><b id="cd-h">--</b><i>hrs</i></span><em>:</em><span><b id="cd-m">--</b><i>min</i></span><em>:</em><span><b id="cd-s">--</b><i>sec</i></span></div>
-      <a class="cd-cta" href="https://docs.google.com/forms/d/1SZ-BMmfbZgXv0bW4YyoSof-3MCiqnRxl9_GMEFR6fSk/viewform" target="_blank" rel="noopener">Save your spot <span aria-hidden="true">→</span></a>
+      <a class="cd-cta" href="#join">Save your spot <span aria-hidden="true">→</span></a>
       <a href="#tickets" style="font:700 .95rem/1 var(--sans);color:var(--ink);text-underline-offset:5px">See tickets</a>
     </div>
   </div>
 </section>
 
-<div class="bar"><div class="wrap"><p>March 8–14, 2027 · Early bird $1,750 until Jan 18 · Apply by Feb 1 <span class="left" id="cd-left"></span></p><span class="barl"><a href="#brands">Brands: stamp a passport</a><a class="btn" href="https://docs.google.com/forms/d/1SZ-BMmfbZgXv0bW4YyoSof-3MCiqnRxl9_GMEFR6fSk/viewform" target="_blank" rel="noopener">Save your spot</a></span></div></div>
+<div class="bar"><div class="wrap"><p>March 8–14, 2027 · Early bird $1,750 until Jan 18 · Apply by Feb 1 <span class="left" id="cd-left"></span></p><span class="barl"><a href="#brands">Brands: stamp a passport</a><a class="btn" href="#join">Save your spot</a></span></div></div>
 
 <section class="intro" id="program" aria-labelledby="h-intro">
   <div class="wrap cols">
@@ -279,10 +299,10 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:2px solid rgba(26,35,64
     <div class="grid">
       <div class="tk eb rv"><span class="flag">Ends January 18</span><h3>Early bird</h3><p style="margin:0">First 5 travelers, until January 18, 2027</p><div class="price">$1,750</div>
         <ul><li>$750 off the full program fee</li><li>Brand partner scholarships may apply</li><li>$400 deposit holds your spot</li><li>Payment plan: $400 now, then 2 × $675</li></ul>
-        <a class="btn" href="https://docs.google.com/forms/d/1SZ-BMmfbZgXv0bW4YyoSof-3MCiqnRxl9_GMEFR6fSk/viewform" target="_blank" rel="noopener">Save your spot</a></div>
+        <a class="btn" href="#join">Save your spot</a></div>
       <div class="tk rg rv"><h3>Regular</h3><p style="margin:0">January 19 to February 1, 2027, or once early bird spots are gone</p><div class="price">$2,500</div>
         <ul><li>Brand partner scholarships may apply</li><li>$400 deposit holds your spot</li><li>Payment plan: $400 now, then 3 × $700</li></ul>
-        <a class="btn" href="https://docs.google.com/forms/d/1SZ-BMmfbZgXv0bW4YyoSof-3MCiqnRxl9_GMEFR6fSk/viewform" target="_blank" rel="noopener">Save your spot</a></div>
+        <a class="btn" href="#join">Save your spot</a></div>
     </div>
     <p class="fine rv" style="margin-top:18px">Flights and visa costs are separate.</p>
   </div>
@@ -295,15 +315,42 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:2px solid rgba(26,35,64
     <p class="rv">Join the waitlist for Brazil Spring Break, March 8–14, 2027. Applications close February 1. Fill out a short form to be the first to hear about the full itinerary, the organizations we&#39;ll work with, scholarships and funding opportunities, and next steps.</p>
     <div class="prog rv" aria-hidden="true"><span></span></div>
     <p class="soon rv" role="status">More information coming soon<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
-    <a class="btn alt wide rv" href="https://docs.google.com/forms/d/1SZ-BMmfbZgXv0bW4YyoSof-3MCiqnRxl9_GMEFR6fSk/viewform" target="_blank" rel="noopener">Join the waitlist</a>
+    <form class="wl rv" id="join" action="https://formspree.io/f/meakrqaq" method="POST" novalidate>
+      <div class="two">
+        <label>Full name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@school.edu" required></label>
+      </div>
+      <div class="two">
+        <label>Which best describes you?
+          <select name="role" required>
+            <option value="">Choose one</option>
+            <option>Student</option><option>Recent graduate</option><option>Entrepreneur or founder</option>
+            <option>Creative (film, photography, art, music, design)</option><option>Working professional</option><option>Other</option>
+          </select></label>
+        <label><span>School <span class="opt">(if you&#39;re in school)</span></span><input name="school" autocomplete="organization" placeholder="e.g. Syracuse University"></label>
+      </div>
+      <fieldset class="dates"><legend>Which dates work for you?</legend>
+        <label class="chip"><input type="radio" name="dates" value="March 8–14, 2027" required><span>March 8–14, 2027</span></label>
+        <label class="chip"><input type="radio" name="dates" value="A future trip"><span>Not these dates, but I&#39;m interested in a future trip</span></label>
+      </fieldset>
+      <div class="two">
+        <label><span>Phone or WhatsApp <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel"></label>
+        <label><span>Instagram or TikTok <span class="opt">(optional)</span></span><input name="social" placeholder="@yourhandle"></label>
+      </div>
+      <label><span>Who referred you? <span class="opt">(optional)</span></span><input name="referral" placeholder="Friend&#39;s name"></label>
+      <div class="hp" aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <button class="btn alt wide" type="submit">Join the waitlist</button>
+      <p class="fine" style="margin:0">Takes about a minute and doesn&#39;t commit you to anything.</p>
+      <div class="msg" id="joinmsg" role="status"></div>
+    </form>
     <p class="fine rv" style="margin-top:14px">Joining the waitlist is not a booking and no payment is collected.</p>
     <hr>
     <h3 class="rv">Stay in the loop</h3>
     <p class="rv" style="margin:12px 0 0">Get updates on the trip, scholarships and events straight to your inbox.</p>
-    <form id="mc" class="rv" method="post" target="_blank" novalidate>
+    <form id="mc" class="rv" action="https://formspree.io/f/meakrqaq" method="POST" novalidate>
       <label for="mc-email" class="hp">Email address</label>
-      <input id="mc-email" type="email" name="EMAIL" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required>
-      <div class="hp" aria-hidden="true"><input type="text" id="mc-hp" name="b_hp" tabindex="-1" value=""></div>
+      <input id="mc-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required>
+      <div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
       <button class="btn" type="submit">Keep me posted</button>
     </form>
     <p class="msg" id="mcmsg" role="status"></p>
@@ -317,9 +364,9 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:2px solid rgba(26,35,64
     <p class="rv"><strong>Founders Without Borders wants to partner with brands.</strong> Spring break is a college rite of passage, but it hasn&#39;t evolved with Gen Z, who want to unplug, try new things and travel with purpose. Brands reach students on campus, yet 9 in 10 never study abroad because of cost.</p>
     <p class="rv">We host up to 15 college students and recent grads in Brazil for 7 days of culture, learning and building alongside local communities, with part of every program fee going to a local NGO. Students create authentic content and come home as ambassadors with stories worth retelling.</p>
     <p class="rv">Tell us about your brand and we&#39;ll get back to you about sponsoring the cohort.</p>
-    <form class="pf rv" id="pf" novalidate>
-      <label>Work email<input type="email" id="pf-email" placeholder="you@company.com" autocomplete="email"></label>
-      <label>Your brand and what you&#39;re interested in<textarea id="pf-msg" placeholder="e.g. We&#39;re a beauty brand interested in sponsoring two students"></textarea></label>
+    <form class="pf rv" id="pf" action="https://formspree.io/f/meakrqaq" method="POST" novalidate>
+      <label>Work email<input type="email" name="email" id="pf-email" placeholder="you@company.com" autocomplete="email"></label>
+      <label>Your brand and what you&#39;re interested in<textarea name="message" id="pf-msg" placeholder="e.g. We&#39;re a beauty brand interested in sponsoring two students"></textarea></label>
       <button class="btn" type="submit">Stamp a passport</button>
       <p class="msg" id="pfmsg" role="status"></p>
     </form>
@@ -360,21 +407,41 @@ mb.addEventListener("click",()=>{const o=more.classList.toggle("open");mb.setAtt
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
-// Mailchimp: paste the form "action" URL from Audience > Signup forms > Embedded forms
-// (looks like https://xxxx.us1.list-manage.com/subscribe/post?u=...&id=...)
-const MC_ACTION="";
-const mc=document.getElementById("mc"),mcmsg=document.getElementById("mcmsg");
-if(MC_ACTION){mc.action=MC_ACTION;const u=new URL(MC_ACTION);document.getElementById("mc-hp").name=`b_${u.searchParams.get("u")}_${u.searchParams.get("id")}`;}
-mc.addEventListener("submit",e=>{const em=document.getElementById("mc-email").value.trim();const say=t=>{mcmsg.textContent=t;mcmsg.style.display="block"};
-  if(!/^\S+@\S+\.\S+$/.test(em)){e.preventDefault();return say("Please add a valid email.");}
-  if(!MC_ACTION){e.preventDefault();location.href=`mailto:laurenne@founderswoborders.com?subject=${encodeURIComponent("Keep me posted: Brazil Spring Break")}&body=${encodeURIComponent("Please add me to updates: "+em)}`;say("Your email app should open with your request ready to send.");return;}
-  say("Thanks! Check your inbox to confirm.");});
-// brand form
+// Form submissions go to Formspree (formspree.io), which emails you each one
+// and can send them on to Google Sheets. Setup: see README.md, then paste
+// your form's endpoint below, e.g. "https://formspree.io/f/abcdwxyz".
+const FORMSPREE_URL="https://formspree.io/f/meakrqaq";
 const TO="laurenne@founderswoborders.com";
-document.getElementById("pf").addEventListener("submit",e=>{e.preventDefault();const em=document.getElementById("pf-email").value.trim(),m=document.getElementById("pf-msg").value.trim(),out=document.getElementById("pfmsg");const say=t=>{out.textContent=t;out.style.display="block"};
-  if(!/^\S+@\S+\.\S+$/.test(em)||!m)return say("Please add your email and a quick description.");
-  location.href=`mailto:${TO}?subject=${encodeURIComponent("Partnership: Brazil Spring Break")}&body=${encodeURIComponent(m+"\n\nFrom: "+em)}`;
-  say("Your email app should open with your message ready to send. If it doesn't, email "+TO+".");});
+const ok=e=>/^\S+@\S+\.\S+$/.test(e);
+function wire(id,msgId,type,check,thanks){
+  const f=document.getElementById(id), m=document.getElementById(msgId);
+  const say=(t,good)=>{m.textContent=t;m.style.display="block";m.classList.toggle("ok",!!good)};
+  f.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const d=Object.fromEntries(new FormData(f).entries());
+    if(d._gotcha) return;                         // bot trap
+    const err=check(d); if(err) return say(err);
+    d.form=type; d._subject="Brazil Spring Break: new "+type.toLowerCase()+(d.name?" from "+d.name:"");
+    if(d.email) d._replyto=d.email;
+    if(!FORMSPREE_URL){
+      const body=Object.entries(d).filter(([k,v])=>!k.startsWith("_")&&k!=="form"&&v).map(([k,v])=>k+": "+v).join("\n");
+      location.href=`mailto:${TO}?subject=${encodeURIComponent(d._subject)}&body=${encodeURIComponent(body)}`;
+      return say("Your email app should open with your details ready to send.");
+    }
+    const btn=f.querySelector("button[type=submit]"); btn.disabled=true;
+    try{
+      const r=await fetch(FORMSPREE_URL,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(d)});
+      if(!r.ok) throw new Error(r.status);
+      f.reset(); say(thanks,true); if(type==="Waitlist"){const a=document.createElement("a");a.href="https://calendly.com/laurenne-founderswoborders/new-meeting";a.target="_blank";a.rel="noopener";a.textContent="Book a call with Laurenne";m.appendChild(document.createElement("br"));m.appendChild(a);}
+    }catch(x){ say("Something went wrong. Please try again or email "+TO+"."); }
+    btn.disabled=false;
+  });
+}
+wire("join","joinmsg","Waitlist",d=>(!d.name||!ok(d.email)||!d.role||!d.dates)?"Please add your name, email, what best describes you and your dates.":"",
+  "You're on the list! Next step: book a quick call with Laurenne.");
+wire("mc","mcmsg","Updates",d=>ok(d.email)?"":"Please add a valid email.","Thanks! You'll get trip updates straight to your inbox.");
+wire("pf","pfmsg","Brand inquiry",d=>(!ok(d.email)||!d.message)?"Please add your email and a quick description.":"",
+  "Thanks! Laurenne will get back to you about sponsoring the cohort.");
 </script>
 </body>
 </html>
