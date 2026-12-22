@@ -20,3 +20,10 @@ Until `FORMSPREE_URL` is filled in, the forms open an email to laurenne@founders
 ## Also
 - TikTok: replace `[TIKTOK-URL]` in the footer with your TikTok link.
 - The countdown runs to February 1, 2027, 11:59 pm Eastern.
+
+## "Your journey begins" page (journey.html)
+After someone joins the waitlist, the passport pop-up's "See your next stamps" button opens journey.html. Live link once uploaded:
+https://laurenneym.github.io/brazil-spring-break/journey.html
+Add ?name=Maya to the end to personalize it. In Mailchimp use ?name=*|FNAME|*.
+Links live at the bottom of journey.html in `const LINKS`: apply (Google Form), budget (add your travel budget form link), call (Calendly).
+The email GIF is assets/stamp-brazil.gif.

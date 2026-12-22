@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your journey begins · #StampMyPassport</title>
+<meta name="description" content="You're one step closer to Brazil. Three stamps left before Rio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#FFC72C;--mango:#D7266A;--mango-d:#B01E56;--papaya:#F28C3C;--sky:#3F95F8;--ocean:#2457C5;--sand:#F3E3B5;--cream:#FFF9EC;--pink:#F2A7C8;--ink:#1A2340;--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--display:'Anton',Impact,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 1.05rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.tag{display:inline-block;position:relative;background:var(--sun);color:var(--ink);border:2px solid var(--ink);padding:8px 16px;border-radius:12px;font:700 .85rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.tag::after{content:"";position:absolute;left:14px;bottom:-9px;border:9px solid transparent;border-top-color:var(--ink);border-bottom:0}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:34px 16px 64px;background:linear-gradient(180deg,var(--sky),var(--ocean));overflow:hidden}
+.cloud{position:absolute;height:44px;border-radius:999px;background:var(--cream);opacity:.85;animation:drift 26s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;bottom:14px;border-radius:50%;background:inherit}
+.cloud::before{left:18%;width:56px;height:56px}.cloud::after{left:46%;width:74px;height:74px}
+.c1{top:12%;left:-10%;width:150px}.c2{top:58%;left:70%;width:190px;animation-duration:34s;opacity:.6}.c3{top:82%;left:20%;width:120px;animation-duration:30s;opacity:.5}
+@keyframes drift{to{translate:40vw 0}}
+.parrot{position:absolute;width:clamp(86px,11vw,160px);animation:bob 4s ease-in-out infinite;pointer-events:none;opacity:0;transition:opacity .8s ease}
+.parrot.p1{top:5%;left:2%}.parrot.p2{bottom:5%;right:2%;animation-delay:-2s}
+.p2 img{transform:scaleX(-1)}
+@keyframes bob{50%{translate:0 -14px}}
+.show .parrot{opacity:1;transition-delay:2.4s}
+
+/* the plane and its contrail */
+.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.trail{fill:none;stroke:var(--cream);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 22;opacity:.9}
+.show .plane{animation:planeOut .25s linear 1.45s forwards}
+@keyframes planeOut{to{opacity:0}}
+.show .trail-fade{animation:trailOut 1s ease 2.4s forwards}
+@keyframes trailOut{to{opacity:0}}
+
+.title{position:relative;z-index:2;text-align:center}
+.title .tag{opacity:0;transform:translateY(8px);transition:.5s ease}
+.title h1{margin:18px 0 0;color:var(--sun);font:400 clamp(2.9rem,8vw,6.4rem)/.9 var(--display);text-transform:uppercase;letter-spacing:.02em;clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.5,0,.2,1)}
+.title p{margin:12px 0 0;color:var(--cream);font:400 clamp(1.3rem,2.4vw,1.9rem)/1.2 var(--serif);opacity:0;transform:translateY(8px);transition:.6s ease}
+.show .title h1{clip-path:inset(0 0 0 0);transition-delay:.55s}
+.show .title .tag{opacity:1;transform:none;transition-delay:1.3s}
+.show .title p{opacity:1;transform:none;transition-delay:1.5s}
+
+/* the passport */
+.book{--w:min(420px,44vw);--h:clamp(480px,calc(100svh - 270px),560px);position:relative;z-index:2;width:calc(var(--w)*2);height:var(--h);perspective:2600px;opacity:0;transform:translate(calc(var(--w)/-2),60px) scale(.8) rotate(-6deg);transition:opacity .6s ease,transform 1.2s cubic-bezier(.6,.05,.3,1)}
+.show .book{opacity:1;transform:translateX(calc(var(--w)/-2)) scale(.86) rotate(-3deg);transition-delay:1.7s}
+.open .book{transform:none;transition-delay:0s}
+.pg{position:absolute;top:0;width:var(--w);height:100%;padding:24px 24px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);overflow:hidden}
+.pg::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(63,149,248,.07) 0 2px,transparent 2px 14px)}
+.pg>*{position:relative;z-index:1}
+.pg.left{left:0;border-radius:18px 4px 4px 18px;border-right-width:1.5px;opacity:0;transition:opacity .2s linear .6s;box-shadow:-8px 8px 0 var(--ink);display:flex;flex-direction:column;gap:14px}
+.pg.right{left:var(--w);border-radius:4px 18px 18px 4px;border-left-width:1.5px;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;gap:6px}
+.open .pg.left{opacity:1}
+.pg-k{margin:0;font:800 .76rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ocean)}
+.idrow{display:flex;align-items:center;gap:18px}
+.photo{flex:0 0 auto;width:96px;height:118px;border:3px solid var(--ink);border-radius:10px;background:var(--sun);display:grid;place-items:center;font:400 3rem/1 var(--display);color:var(--ocean);transform:rotate(-2deg)}
+.bz{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:210px;height:210px;text-align:center;opacity:0;transform:rotate(-24deg) scale(2.8)}
+.bzsvg{display:block;width:100%;height:auto;overflow:visible}
+.bz b{font:400 2.2rem/.9 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.bz span{font:400 .95rem/1 var(--serif)}
+.bz small{font:800 .56rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.stamped .bz{animation:slam .5s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes slam{60%{opacity:1;transform:rotate(-10deg) scale(.9)}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
+.stamped .book{animation:thud .3s ease .25s}
+@keyframes thud{50%{translate:0 5px}}
+.bio{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0}
+.bio dt{font:800 .64rem/1.7 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ocean)}
+.bio dd{margin:0;font:400 1.1rem/1.25 var(--serif)}
+.mrz{margin:auto 0 0;font:700 .74rem/1.5 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:rgba(26,35,64,.55);word-break:break-all}
+
+/* steps on the right page */
+.pg-h{margin:2px 0 4px;font:400 1.7rem/1.1 var(--serif)}
+.pg-h i{color:var(--ocean)}
+.step{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:2px dotted rgba(26,35,64,.25);opacity:0;transform:translateX(16px);transition:opacity .5s ease,transform .5s ease}
+.stamped .step{opacity:1;transform:none}
+.stamped .step:nth-of-type(1){transition-delay:.55s}.stamped .step:nth-of-type(2){transition-delay:.7s}.stamped .step:nth-of-type(3){transition-delay:.85s}
+.slot{flex:0 0 auto;position:relative;width:78px;height:78px;border:2.5px dashed rgba(26,35,64,.4);border-radius:50%;display:grid;place-items:center;font:400 1.9rem/1 var(--display);color:rgba(26,35,64,.35)}
+.slot .ok{position:absolute;inset:-4px;border-radius:50%;border:5px double var(--c,var(--ocean));color:var(--c,var(--ocean));background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:800 1.6rem/.9 var(--sans);text-transform:uppercase;text-align:center;opacity:0;transform:rotate(-24deg) scale(2.4)}
+.slot .ok small{font:800 .58rem/1 var(--sans);letter-spacing:.1em}
+
+.step.done .slot .ok{animation:slam .45s cubic-bezier(.2,1.6,.4,1) forwards}
+.sx{min-width:0}
+.sx h3{margin:0;font:400 1.3rem/1.15 var(--serif)}
+.sx p{margin:3px 0 8px;font:500 .9rem/1.35 var(--sans)}
+.sx .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.go{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);font:700 .9rem/1 var(--sans);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.go:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.go{background:var(--sun);color:var(--ink)}
+.soon{font:700 .85rem/1.3 var(--sans);color:var(--ocean)}
+.mark{all:unset;cursor:pointer;font:700 .78rem/1 var(--sans);text-decoration:underline;text-underline-offset:3px;opacity:.7}
+.step.done .mark{visibility:hidden}
+
+.cover{position:absolute;top:0;left:var(--w);width:var(--w);height:100%;z-index:3;border:3px solid var(--ink);border-radius:4px 18px 18px 4px;background:var(--ocean) radial-gradient(circle at 30% 20%,rgba(255,249,236,.14),transparent 55%);color:var(--sun);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;transform-origin:left center;backface-visibility:hidden;box-shadow:8px 8px 0 var(--ink);transition:transform 1.2s cubic-bezier(.6,.05,.3,1)}
+.cover small{font:800 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.cover b{font:400 clamp(2rem,4.4vw,3rem)/1 var(--display);letter-spacing:.18em;text-transform:uppercase}
+.cover i{font:400 1.3rem/1 var(--serif);font-style:normal}
+.emblem{width:118px;height:auto}
+.globe{width:78px;height:78px;border-radius:50%;border:3px solid var(--sun);background:radial-gradient(ellipse 40% 100% at 50% 50%,transparent 46%,var(--sun) 47% 50%,transparent 51%),linear-gradient(transparent 31%,var(--sun) 31% 34%,transparent 34% 66%,var(--sun) 66% 69%,transparent 69%),linear-gradient(90deg,transparent 48.5%,var(--sun) 48.5% 51.5%,transparent 51.5%)}
+.open .cover{transform:rotateY(-180deg)}
+.fine{position:relative;z-index:2;margin:0;max-width:44rem;text-align:center;color:var(--cream);font:500 .9rem/1.5 var(--sans);opacity:0;transition:opacity .6s ease 1.2s}
+.stamped .fine{opacity:.85}
+.fine a{color:var(--sun)}
+
+/* ticker + sign-off */
+.ticker{background:var(--ocean);border-block:3px solid var(--ink);overflow:hidden;padding:14px 0}
+.mq{display:flex;gap:18px;width:max-content;animation:mq 30s linear infinite}
+.mq span{display:inline-flex;align-items:center;background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:8px 18px;font:400 1.25rem/1 var(--serif);white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+.bye{background:var(--sun);color:var(--ink);border-top:3px solid var(--ink);padding:76px 20px;text-align:center}
+.bye h2{margin:0;font:400 clamp(2.6rem,6vw,4.6rem)/.95 var(--display);text-transform:uppercase;color:var(--ocean)}
+.bye p{margin:16px auto 0;max-width:34rem;font:400 1.3rem/1.4 var(--serif)}
+.bye .sig{margin-top:20px;font:700 1rem/1 var(--sans)}
+footer{background:var(--cream);border-top:3px solid var(--ink);padding:22px 20px;text-align:center;font:700 .95rem/1.4 var(--sans)}
+
+/* phones: the passport opens top to bottom */
+@media (max-width:760px){
+ .book{--w:min(380px,92vw);width:var(--w);height:auto;display:flex;flex-direction:column;transform:translateY(60px) scale(.9) rotate(-3deg)}
+ .show .book{transform:scale(.94) rotate(-2deg)}
+ .pg{position:relative;left:auto!important;width:100%;height:auto}
+ .pg.left{border-radius:18px 18px 4px 4px;border-right-width:3px;border-bottom-width:1.5px;box-shadow:none;gap:12px}
+ .pg.right{border-radius:4px 4px 18px 18px;border-left-width:3px;border-top-width:1.5px}
+ .mrz{display:none}
+ .cover{left:0;inset:0;width:100%;height:100%;border-radius:18px;transform-origin:top center}
+ .open .cover{transform:rotateX(-100deg);opacity:0;transition:transform 1.1s cubic-bezier(.6,.05,.3,1),opacity .35s linear .75s}
+ .bz{width:140px;height:140px}.bz b{font-size:1.8rem}
+ .photo{width:84px;height:104px}
+ .slot{width:64px;height:64px;font-size:1.5rem}
+ .parrot,.c1,.c2{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .sky,.cover{display:none}
+ .title h1{clip-path:none}.title .tag,.title p,.book,.pg.left,.step,.fine,.parrot{opacity:1!important;transform:none!important}
+ .bz{opacity:1;transform:rotate(-12deg)}.step.done .slot .ok{opacity:1;transform:rotate(-12deg)}
+}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+  <span class="parrot p1"><img src="assets/parrot-1.png" alt="" width="160"></span>
+  
+
+  <!-- plane: whooshes across leaving a contrail -->
+  <svg class="sky" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <mask id="reveal"><path d="M-80,330 C180,120 420,140 560,230 S900,300 1240,-60" fill="none" stroke="#fff" stroke-width="16" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">
+        <animate id="draw" attributeName="stroke-dashoffset" from="1" to="0" dur="1.6s" begin="indefinite" fill="freeze" calcMode="spline" keySplines=".45 0 .25 1" keyTimes="0;1"/></path></mask>
+    </defs>
+    <g class="trail-fade"><path class="trail" mask="url(#reveal)" d="M-80,330 C180,120 420,140 560,230 S900,300 1240,-60"/></g>
+    <g id="plane" transform="translate(-200,-200)" class="plane">
+      <g transform="scale(1.25)">
+        <path d="M-34,0 L30,-6 Q44,-6 46,0 Q44,6 30,6 Z" fill="#FFF9EC" stroke="#1A2340" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M4,-4 L-12,-30 L-2,-30 L20,-5 Z" fill="#FFC72C" stroke="#1A2340" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M4,4 L-12,30 L-2,30 L20,5 Z" fill="#FFC72C" stroke="#1A2340" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M-26,-2 L-36,-16 L-30,-16 L-18,-3 Z" fill="#2457C5" stroke="#1A2340" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M-26,2 L-36,16 L-30,16 L-18,3 Z" fill="#2457C5" stroke="#1A2340" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="34" cy="0" r="2.6" fill="#3F95F8"/>
+      </g>
+      <animateMotion id="fly" dur="1.6s" begin="indefinite" fill="freeze" rotate="auto" calcMode="spline" keySplines=".45 0 .25 1" keyTimes="0;1" path="M-80,330 C180,120 420,140 560,230 S900,300 1240,-60"/>
+    </g>
+  </svg>
+
+  <div class="title">
+    <span class="tag">#StampMyPassport</span>
+    <h1>Your journey begins</h1>
+    <p id="hi">You&#39;re one step closer to Brazil.</p>
+  </div>
+
+  <div class="book" aria-label="Your #StampMyPassport passport">
+    <div class="pg left">
+      <p class="pg-k">Traveler</p>
+      <div class="idrow">
+        <div class="photo" id="initial" aria-hidden="true">✈</div>
+        <div class="bz"><svg class="bzsvg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Welcome to Brazil stamp: #StampMyPassport, Rio de Janeiro 2027">
+<defs>
+<filter id="worn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.05" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+<path id="arcT" d="M48,150 A102,102 0 0 1 252,150"/>
+<path id="arcB" d="M46,150 A104,104 0 0 0 254,150"/>
+</defs>
+<g filter="url(#worn)" transform="rotate(-8 150 150)">
+<circle cx="150" cy="150" r="141" fill="none" stroke="#2457C5" stroke-width="9"/>
+<circle cx="150" cy="150" r="130" fill="none" stroke="#009C3B" stroke-width="3"/>
+<circle cx="150" cy="150" r="91" fill="none" stroke="#FFC72C" stroke-width="3.5"/>
+<circle cx="150" cy="150" r="85" fill="none" stroke="#009C3B" stroke-width="2.5"/>
+<text font-family="Anton, Impact, sans-serif" font-size="21" letter-spacing="2.5" fill="#009C3B" text-anchor="middle"><textPath href="#arcT" startOffset="50%">#STAMPMYPASSPORT</textPath></text>
+<text font-family="Anton, Impact, sans-serif" font-size="18" letter-spacing="2.5" fill="#009C3B" text-anchor="middle" dominant-baseline="hanging"><textPath href="#arcB" startOffset="50%">RIO DE JANEIRO · 2027</textPath></text>
+<g fill="#009C3B"><path id="st" d="M0,-8 L2.4,-2.5 8,-2.5 3.5,1.2 5.2,7 0,3.6 -5.2,7 -3.5,1.2 -8,-2.5 -2.4,-2.5Z" transform="translate(36,150)"/><use href="#st" transform="translate(228,0)"/></g>
+<text x="150" y="106" font-family="'DM Sans', Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="1" fill="#009C3B" text-anchor="middle">WELCOME TO</text>
+<rect x="103" y="114" width="94" height="58" fill="#009C3B"/>
+<path d="M150,119 L191,143 L150,167 L109,143Z" fill="#FFC72C"/>
+<circle cx="150" cy="143" r="15" fill="#2457C5"/>
+<path d="M136,139 Q150,134 164,145" fill="none" stroke="#FFF9EC" stroke-width="2.4"/>
+<text x="150" y="204" font-family="Anton, Impact, sans-serif" font-size="34" letter-spacing="2" fill="#2457C5" text-anchor="middle">BRAZIL</text>
+</g></svg></div>
+      </div>
+      <dl class="bio">
+        <dt>Name</dt><dd id="bioName">Future traveler</dd>
+        <dt>Destination</dt><dd>Rio de Janeiro, Brazil</dd>
+        <dt>Dates</dt><dd>March 8–14, 2027</dd>
+        <dt>Issued by</dt><dd>Founders Without Borders</dd>
+      </dl>
+      <p class="mrz" aria-hidden="true">P&lt;BRA&lt;&lt;STAMP&lt;MY&lt;PASSPORT&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>FWB2027&lt;&lt;RIO&lt;&lt;0308&lt;0314&lt;&lt;&lt;&lt;&lt;&lt;</p>
+    </div>
+
+    <div class="pg right">
+      <p class="pg-k">Visas &amp; entries</p>
+      <h2 class="pg-h">Three stamps to <i>Rio.</i></h2>
+
+      <div class="step" data-step="apply">
+        <div class="slot" aria-hidden="true">01<span class="ok">✓<small>Applied</small></span></div>
+        <div class="sx"><h3>Apply</h3><p>Who you are and what you want to bring home. About 3 minutes.</p>
+          <div class="row"><a class="go" data-link="apply" target="_blank" rel="noopener">Start my application</a><button class="mark" type="button">Done ✓</button></div></div>
+      </div>
+      <div class="step" data-step="budget">
+        <div class="slot" aria-hidden="true">02<span class="ok">✓<small>Budget</small></span></div>
+        <div class="sx"><h3>Plan your travel budget</h3><p>So we can match you with payment plans and scholarships.</p>
+          <div class="row"><a class="go" data-link="budget" target="_blank" rel="noopener">Fill out the budget form</a><button class="mark" type="button">Done ✓</button></div></div>
+      </div>
+      <div class="step" data-step="call">
+        <div class="slot" aria-hidden="true">03<span class="ok">✓<small>Booked</small></span></div>
+        <div class="sx"><h3>Book a call with Laurenne</h3><p>20 minutes to answer your questions.</p>
+          <div class="row"><a class="go" data-link="call" target="_blank" rel="noopener">Pick a time</a><button class="mark" type="button">Done ✓</button></div></div>
+      </div>
+    </div>
+
+    <div class="cover" aria-hidden="true"><small>Founders Without Borders</small><svg class="emblem" viewBox="0 0 120 84" aria-hidden="true"><path d="M60 4 L114 42 L60 80 L6 42 Z" fill="#FFC72C" stroke="#1A2340" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="42" r="22" fill="#3F95F8" stroke="#1A2340" stroke-width="3"/><path d="M39 38 Q60 30 81 42" fill="none" stroke="#FFF9EC" stroke-width="5" stroke-linecap="round"/><g fill="#FFF9EC"><circle cx="52" cy="52" r="1.8"/><circle cx="60" cy="56" r="1.8"/><circle cx="68" cy="51" r="1.8"/><circle cx="57" cy="47" r="1.4"/><circle cx="66" cy="58" r="1.4"/></g></svg><b>Passport</b><i>#StampMyPassport</i></div>
+  </div>
+
+  <p class="fine">Applications close February 1. Questions? <a href="mailto:laurenne@founderswoborders.com">laurenne@founderswoborders.com</a>. No payment is collected until you&#39;re accepted.</p>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="mq">
+  <span>Apply ✈</span><span>Plan your budget</span><span>Meet Laurenne</span><span>Rio de Janeiro</span><span>March 8–14, 2027</span><span>#StampMyPassport</span>
+  <span>Apply ✈</span><span>Plan your budget</span><span>Meet Laurenne</span><span>Rio de Janeiro</span><span>March 8–14, 2027</span><span>#StampMyPassport</span>
+</div></div>
+<section class="bye">
+  <h2>See you in Rio</h2>
+  <p>Fifteen students. Seven days. A passport full of stories.</p>
+  <p class="sig">Laurenne, Founders Without Borders</p>
+</section>
+<footer>#StampMyPassport · Brazil Spring Break · March 8–14, 2027</footer>
+
+<script>
+// ── Your links: paste each one between the quotes ──
+const LINKS={
+  apply:"https://docs.google.com/forms/d/1SZ-BMmfbZgXv0bW4YyoSof-3MCiqnRxl9_GMEFR6fSk/viewform",
+  budget:"",   // travel budget form
+  call:"https://calendly.com/laurenne-founderswoborders/new-meeting"
+};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),b=document.body;
+
+// personalize with ?name=Maya (Mailchimp: ?name=*|FNAME|*)
+const name=(new URLSearchParams(location.search).get("name")||"").trim().slice(0,40);
+if(name){const f=name.split(/\s+/)[0];$("#hi").textContent=`You're one step closer to Brazil, ${f}.`;$("#bioName").textContent=name;$("#initial").textContent=f[0].toUpperCase()}
+
+// links, or "coming soon" until one is added
+$$("[data-link]").forEach(a=>{const u=LINKS[a.dataset.link];if(u)a.href=u;else{const s=document.createElement("span");s.className="soon";s.textContent="Link coming to your inbox soon";a.replaceWith(s)}});
+
+// stamps collected are remembered on this device
+const KEY="smp-stamps";let got=[];try{got=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
+function stamp(k,save){const st=$(`.step[data-step="${k}"]`);if(!st)return;st.classList.add("done");
+  if(save&&!got.includes(k)){got.push(k);try{localStorage.setItem(KEY,JSON.stringify(got))}catch(e){}}
+  if(got.length===3)$(".pg-h").innerHTML="Every stamp collected. <i>See you in Rio!</i>"}
+$$(".step").forEach(st=>{const k=st.dataset.step;
+  st.querySelector(".mark").addEventListener("click",()=>stamp(k,true));
+  const a=st.querySelector("a.go");if(a)a.addEventListener("click",()=>setTimeout(()=>stamp(k,true),400));});
+
+// the show: plane whoosh → title → passport flies in → opens → Brazil stamp → steps
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function play(){
+  if(reduce){b.classList.add("show","open","stamped");got.forEach(k=>stamp(k,false));return}
+  try{document.getElementById("fly").beginElement();document.getElementById("draw").beginElement()}catch(e){}
+  b.classList.add("show");
+  setTimeout(()=>b.classList.add("open"),3000);
+  setTimeout(()=>{b.classList.add("stamped");setTimeout(()=>got.forEach(k=>stamp(k,false)),1200)},4250);
+}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(play,250));
+</script>
+</body>
+</html>
