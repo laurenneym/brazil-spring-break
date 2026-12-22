@@ -232,6 +232,54 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:2px solid rgba(26,35,64
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* waitlist success: an animated passport opens and Brazil gets stamped */
+.pass-ov{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 40%,rgba(63,149,248,.96),rgba(36,87,197,.97));animation:ovIn .4s ease}
+.pass-ov[hidden]{display:none}
+@keyframes ovIn{from{opacity:0}}
+.book{--w:min(400px,42vw);--h:min(560px,80vh);position:relative;width:calc(var(--w)*2);height:var(--h);perspective:2600px;transform:translateX(calc(var(--w)/-2)) scale(.86) rotate(-3deg);transition:transform 1.2s cubic-bezier(.6,.05,.3,1)}
+.pass-ov.open .book{transform:none}
+.pg{position:absolute;top:0;width:var(--w);height:100%;box-sizing:border-box;padding:28px 26px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);overflow:hidden}
+.pg::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(63,149,248,.07) 0 2px,transparent 2px 14px)}
+.pg.left{left:0;border-radius:18px 4px 4px 18px;border-right-width:1.5px;opacity:0;transition:opacity .2s linear .6s;box-shadow:-8px 8px 0 var(--ink)}
+.pg.right{left:var(--w);border-radius:4px 18px 18px 4px;border-left-width:1.5px;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column}
+.pass-ov.open .pg.left{opacity:1}
+.pg-k{margin:0;font:800 .78rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mango-d)}
+.old{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;opacity:.5}
+.old b{font:400 1.5rem/1 var(--display);text-transform:uppercase}
+.old small{font:800 .6rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.old.s1{top:62px;left:24px;width:130px;height:130px;border:4px double var(--ocean);border-radius:50%;color:var(--ocean);transform:rotate(14deg)}
+.old.s2{top:200px;right:22px;padding:14px 16px;border:3px solid var(--papaya);border-radius:8px;color:var(--papaya);transform:rotate(-9deg)}
+.old.s3{bottom:86px;left:38px;padding:12px 18px;border:3px dashed var(--mango);border-radius:999px;color:var(--mango);transform:rotate(-4deg)}
+.pg-q{position:absolute;bottom:24px;left:26px;right:26px;margin:0;font:400 1rem/1.3 var(--serif);opacity:.7}
+.bz{align-self:center;margin:14px 0 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:min(190px,60%);aspect-ratio:1;border-radius:50%;border:6px double var(--mango);color:var(--mango);text-align:center;opacity:0;transform:rotate(-24deg) scale(2.8)}
+.bz b{font:400 clamp(2rem,4.4vw,2.9rem)/.9 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.bz span{font:400 1.1rem/1 var(--serif)}
+.bz small{font:800 .66rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.pass-ov.stamped .bz{animation:slam .5s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes slam{60%{opacity:1;transform:rotate(-10deg) scale(.9)}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
+.pass-ov.stamped .book{animation:thud .3s ease .25s}
+@keyframes thud{50%{transform:translateY(5px)}}
+.pg-msg{position:relative;z-index:1;opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.pass-ov.stamped .pg-msg{opacity:1;transform:none;transition-delay:.6s}
+.pg-msg h3{font:400 clamp(1.5rem,2.6vw,2rem)/1.1 var(--serif);color:var(--ink)}
+.pg-msg p{margin:10px 0 18px;font:500 1rem/1.45 var(--sans)}
+.pg-btns{display:flex;flex-wrap:wrap;gap:10px}
+.pg-btns [hidden]{display:none!important}
+.pg-btns .btn{min-height:46px;padding:0 20px;font-size:.95rem;border:2px solid var(--ink)}
+.cover{position:absolute;top:0;left:var(--w);width:var(--w);height:100%;box-sizing:border-box;z-index:3;border:3px solid var(--ink);border-radius:4px 18px 18px 4px;background:var(--mango) radial-gradient(circle at 30% 20%,rgba(255,249,236,.16),transparent 55%);color:var(--sun);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;transform-origin:left center;backface-visibility:hidden;box-shadow:8px 8px 0 var(--ink);transition:transform 1.2s cubic-bezier(.6,.05,.3,1)}
+.cover small{font:800 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.cover b{font:400 clamp(2rem,4.4vw,3rem)/1 var(--display);letter-spacing:.18em;text-transform:uppercase}
+.cover i{font:400 1.3rem/1 var(--serif);font-style:normal}
+.cover .globe{width:78px;height:78px;border-radius:50%;border:3px solid var(--sun);background:radial-gradient(ellipse 40% 100% at 50% 50%,transparent 46%,var(--sun) 47% 50%,transparent 51%),linear-gradient(transparent 31%,var(--sun) 31% 34%,transparent 34% 66%,var(--sun) 66% 69%,transparent 69%),linear-gradient(90deg,transparent 48.5%,var(--sun) 48.5% 51.5%,transparent 51.5%)}
+.pass-ov.open .cover{transform:rotateY(-180deg)}
+.pass-x{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--cream);color:var(--ink);font:400 1.8rem/1 var(--sans);cursor:pointer}
+@media (max-width:700px){
+ .book{--w:min(340px,88vw);--h:min(540px,80vh);width:var(--w);transform:scale(.9) rotate(-3deg)}
+ .pg.left{display:none}.pg.right,.cover{left:0}
+ .pass-ov.open .cover{transform:rotateY(-110deg);opacity:0;transition:transform 1.1s cubic-bezier(.6,.05,.3,1),opacity .3s linear .8s}
+}
+@media (prefers-reduced-motion:reduce){.book,.cover,.pg,.pg-msg{transition:none!important}.cover{display:none}.pg.left{opacity:1}.bz{opacity:1;transform:rotate(-12deg)}.pg-msg{opacity:1;transform:none}.pass-ov .book{transform:none}}
 </style>
 </head>
 <body>
@@ -385,6 +433,32 @@ footer .copy{margin-top:48px;padding-top:20px;border-top:2px solid rgba(26,35,64
   </div>
 </footer>
 
+
+<div class="pass-ov" id="passOv" role="dialog" aria-modal="true" aria-labelledby="passH" hidden>
+  <div class="book" id="book">
+    <div class="pg left" aria-hidden="true">
+      <p class="pg-k">Visas &amp; entries</p>
+      <div class="old s1"><b>Cape Town</b><small>South Africa · 2026</small></div>
+      <div class="old s2"><b>Costa Rica</b><small>Entrada</small></div>
+      <div class="old s3"><b>Cannes</b><small>France</small></div>
+      <p class="pg-q">“A world of boundless possibilities.”</p>
+    </div>
+    <div class="pg right">
+      <p class="pg-k">Next stop</p>
+      <div class="bz" aria-hidden="true"><small>Admitted ✈</small><b>Brazil</b><span>Rio de Janeiro</span><small>Mar 8 – 14 · 2027</small></div>
+      <div class="pg-msg">
+        <h3 id="passH">You&#39;re one step closer to Brazil<span id="passName"></span>.</h3>
+        <p>You&#39;re on the waitlist. Your next stamp: the application.</p>
+        <div class="pg-btns">
+          <a class="btn" id="passApply" target="_blank" rel="noopener">Start your application</a>
+          <a class="btn ghost" href="https://calendly.com/laurenne-founderswoborders/new-meeting" target="_blank" rel="noopener">Book a call</a>
+        </div>
+      </div>
+    </div>
+    <div class="cover" aria-hidden="true"><small>Founders Without Borders</small><span class="globe"></span><b>Passport</b><i>#StampMyPassport</i></div>
+  </div>
+  <button type="button" class="pass-x" id="passX" aria-label="Close">×</button>
+</div>
 <script>
 // countdown to applications closing: Feb 1, 2027, 11:59 pm Eastern
 (function(){
@@ -432,7 +506,7 @@ function wire(id,msgId,type,check,thanks){
     try{
       const r=await fetch(FORMSPREE_URL,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(d)});
       if(!r.ok) throw new Error(r.status);
-      f.reset(); say(thanks,true); if(type==="Waitlist"){const a=document.createElement("a");a.href="https://calendly.com/laurenne-founderswoborders/new-meeting";a.target="_blank";a.rel="noopener";a.textContent="Book a call with Laurenne";m.appendChild(document.createElement("br"));m.appendChild(a);}
+      const first=(d.name||"").trim().split(/\s+/)[0]; f.reset(); say(thanks,true); if(type==="Waitlist"){openPassport(first);const a=document.createElement("a");a.href="https://calendly.com/laurenne-founderswoborders/new-meeting";a.target="_blank";a.rel="noopener";a.textContent="Book a call with Laurenne";m.appendChild(document.createElement("br"));m.appendChild(a);}
     }catch(x){ say("Something went wrong. Please try again or email "+TO+"."); }
     btn.disabled=false;
   });
@@ -442,6 +516,26 @@ wire("join","joinmsg","Waitlist",d=>(!d.name||!ok(d.email)||!d.role||!d.dates)?"
 wire("mc","mcmsg","Updates",d=>ok(d.email)?"":"Please add a valid email.","Thanks! You'll get trip updates straight to your inbox.");
 wire("pf","pfmsg","Brand inquiry",d=>(!ok(d.email)||!d.message)?"Please add your email and a quick description.":"",
   "Thanks! Laurenne will get back to you about sponsoring the cohort.");
+
+// ── Waitlist success: passport opens and Brazil gets stamped ──
+// Paste your application form link between the quotes to turn on "Start your application".
+const APPLY_URL="";
+function openPassport(first){
+  const ov=document.getElementById("passOv"),ap=document.getElementById("passApply");
+  document.getElementById("passName").textContent=first?", "+first:"";
+  if(APPLY_URL){ap.href=APPLY_URL;ap.hidden=false}else{ap.hidden=true}
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  ov.classList.remove("open","stamped");ov.hidden=false;document.body.style.overflow="hidden";
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add("open")));
+  setTimeout(()=>{ov.classList.add("stamped");document.getElementById("passX").focus()},reduce?0:1250);
+}
+(()=>{const ov=document.getElementById("passOv");
+ const close=()=>{ov.hidden=true;document.body.style.overflow=""};
+ document.getElementById("passX").addEventListener("click",close);
+ ov.addEventListener("click",e=>{if(e.target===ov)close()});
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)close()});
+ if(location.hash==="#stamped")openPassport("");   // preview: add #stamped to the page address
+})();
 </script>
 </body>
 </html>
